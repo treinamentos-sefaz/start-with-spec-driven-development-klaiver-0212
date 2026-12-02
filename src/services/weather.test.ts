@@ -82,6 +82,8 @@ describe("fetchWeather", () => {
 
     const url = new URL(fetchMock.mock.calls[0][0] as string);
     expect(url.hostname).toBe("api.open-meteo.com");
+    expect(url.searchParams.get("latitude")).toBe("-23.55");
+    expect(url.searchParams.get("longitude")).toBe("-46.63");
     expect(url.searchParams.get("current")).toBe(
       "temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m",
     );
