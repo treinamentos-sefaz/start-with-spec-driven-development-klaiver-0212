@@ -92,3 +92,12 @@ representam o mesmo dia.
 
 A cobertura de F2 permanece nos testes existentes de serviço, componente e
 E2E para detectar regressão do clima atual.
+
+### Feedback da validação de T9
+
+O build apontou que as fixtures tipadas como `WeatherData` em
+`WeatherCard.test.tsx` e `useWeather.test.ts` não continham o novo campo
+obrigatório `daily`. A próxima iteração mantém `daily` obrigatório no domínio e
+atualiza essas fixtures com a estrutura diária de sete dias; não há mudança de
+comportamento na UI nem no fluxo E2E. As fixtures foram atualizadas; o build e
+os testes afetados passaram.
