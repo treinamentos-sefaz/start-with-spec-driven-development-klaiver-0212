@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { WeatherData } from "../types/weather";
 import { WeatherCard } from "./WeatherCard";
@@ -44,7 +44,40 @@ describe("WeatherCard", () => {
     expect(card).toHaveTextContent("24°C");
     expect(card).toHaveTextContent("Sensação: 25°C");
     expect(card).toHaveTextContent("Principalmente limpo");
+    expect(
+      within(card).getByRole("img", { name: "Principalmente limpo" }),
+    ).toHaveTextContent("🌤️");
     expect(card).toHaveTextContent("Vento: 10 km/h");
     expect(card).toHaveTextContent("Umidade: 62%");
+  });
+
+  it("CA5.1-CA5.3: apresenta os dados e a condição de cada dia", () => {
+    render(<WeatherCard data={weather} />);
+
+    const forecast = screen.getByRole("region", {
+      name: "Previsão de 7 dias para São Paulo",
+    });
+    const days = within(forecast).getAllByRole("listitem");
+    expect(days).toHaveLength(7);
+
+    const expected = [
+      ["02/12/2026", "21°C", "11°C", "Céu limpo", "☀️"],
+      ["03/12/2026", "22°C", "12°C", "Principalmente limpo", "🌤️"],
+      ["04/12/2026", "23°C", "13°C", "Parcialmente nublado", "⛅"],
+      ["05/12/2026", "24°C", "14°C", "Encoberto", "☁️"],
+      ["06/12/2026", "25°C", "15°C", "Névoa", "🌫️"],
+      ["07/12/2026", "26°C", "16°C", "Névoa com geada", "🌫️"],
+      ["08/12/2026", "27°C", "17°C", "Chuvisco leve", "🌦️"],
+    ];
+
+    expected.forEach(([date, max, min, description, emoji], index) => {
+      expect(days[index]).toHaveTextContent(date);
+      expect(days[index]).toHaveTextContent(`Máxima: ${max}`);
+      expect(days[index]).toHaveTextContent(`Mínima: ${min}`);
+      expect(days[index]).toHaveTextContent(description);
+      expect(
+        within(days[index]).getByRole("img", { name: description }),
+      ).toHaveTextContent(emoji);
+    });
   });
 });
